@@ -53,10 +53,10 @@ try {
 }
 finally {
     if ($BackendProc -and -not $BackendProc.HasExited) {
-        Stop-Process -Id $BackendProc.Id -Force -ErrorAction SilentlyContinue
+        & taskkill /PID $BackendProc.Id /T /F 2>$null | Out-Null
     }
     if ($FrontendProc -and -not $FrontendProc.HasExited) {
-        Stop-Process -Id $FrontendProc.Id -Force -ErrorAction SilentlyContinue
+        & taskkill /PID $FrontendProc.Id /T /F 2>$null | Out-Null
     }
     Write-Host "Stopped dev servers."
 }
